@@ -1,0 +1,21 @@
+//@version=5
+indicator("EMA 5-8-13 Crossover", overlay=true, timeframe="", timeframe_gaps=true)
+
+// EMAs
+ema5  = ta.ema(close, 5)
+ema8  = ta.ema(close, 8)
+ema13 = ta.ema(close, 13)
+
+plot(ema5,  "EMA 5",  color=color.new(color.green, 0),  linewidth=2)
+plot(ema8,  "EMA 8",  color=color.new(color.orange, 0), linewidth=2)
+plot(ema13, "EMA 13", color=color.new(color.red, 0),    linewidth=2)
+
+buycondition= (ema5>ema8)and(ema5>ema13)and(ema5[1]<ema13[1])
+sellcondition=(ema5<ema8)and(ema5<ema13)and(ema5[1]>ema13[1])
+
+plotshape(buycondition,  title="Buy",  style=shape.labelup,   color=color.green, text="Buy", size=size.tiny,  location=location.belowbar)
+plotshape(sellcondition, title="Sell", style=shape.labeldown, color=color.red,   text="Sell", size=size.tiny, location=location.abovebar)
+
+// Alerts
+alertcondition(buycondition,  title="EMA Crossover Buy",  message="BUY")
+alertcondition(sellcondition, title="EMA Crossover Sell", message="SELL")
